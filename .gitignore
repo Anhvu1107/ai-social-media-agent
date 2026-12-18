@@ -1,0 +1,11 @@
+node_modules/
+.env*
+*.log
+*.tmp
+*.mp4
+!docs/demo.mp4
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

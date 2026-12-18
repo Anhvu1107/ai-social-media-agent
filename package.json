@@ -1,0 +1,13 @@
+{
+  "name": "postroom-publishing-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first content preparation and delivery recovery simulation",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "test:ui": "node scripts/check-browser.cjs",
+    "suggest": "node scripts/suggest.cjs"
+  },
+  "devDependencies": {"playwright-core":"1.61.1"}
+}

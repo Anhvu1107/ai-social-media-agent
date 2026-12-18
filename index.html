@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Run a local publishing simulation with captions, image branding and recovery after a lost delivery receipt."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; img-src 'self' blob: data:; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Postroom • Publishing simulator</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="lib/slots.js" defer></script>
+    <script src="lib/progress.js" defer></script>
+    <script src="lib/pipeline.js" defer></script>
+    <script src="lib/art.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#204f40" />
+            <path
+              d="m8 15 19-7-7 19-4-8-8-4Zm8 4L26 9"
+              stroke="#e4fa9c"
+              fill="none"
+              stroke-width="2"
+              stroke-linejoin="round"
+            /></svg
+          >Postroom
+        </div>
+        <span class="sandbox"><i></i>Simulation only</span>
+        <a
+          href="https://github.com/Anhvu1107/ai-social-media-agent"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View source <span aria-hidden="true">↗</span></a
+        >
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lead">
+        <div>
+          <div class="overline">PUBLISHING LAB &nbsp; / &nbsp; 01</div>
+          <h1>One post, three destinations.</h1>
+          <p>Prepare a post, simulate a missing receipt and resume without sending duplicates.</p>
+        </div>
+        <button id="reset" class="ghost">↻ &nbsp; Reset demo</button>
+      </div>
+      <div class="grid">
+        <section class="panel compose">
+          <h2><span>01</span>Image inbox</h2>
+          <div id="items" aria-label="Sample product images"></div>
+          <label class="upload" id="drop"
+            ><input id="file" type="file" accept="image/png,image/jpeg,image/webp" />＋ &nbsp; Add a
+            local image</label
+          >
+          <p id="hint" class="small">Images stay in this tab.</p>
+          <div class="field">
+            <label for="product">Product</label
+            ><select id="product"></select>
+          </div>
+          <div class="field">
+            <label for="tone">Caption style</label>
+            <select id="tone">
+              <option value="warm">Conversational</option>
+              <option value="detail">Product details</option>
+              <option value="short">Short &amp; direct</option>
+            </select>
+          </div>
+          <label class="switch"><input type="checkbox" id="brand" checked />Apply watermark</label>
+        </section>
+        <section class="panel proof">
+          <div class="line">
+            <h2><span>02</span>Post preview</h2>
+            <button class="link" id="save">Save image ↓</button>
+          </div>
+          <div class="photo">
+            <canvas id="art" width="1000" height="760" aria-label="Product image"></canvas>
+          </div>
+          <div class="publisher">
+            <b>R</b>
+            <div>Range Supply<small>Studio collection</small></div>
+          </div>
+          <label class="sr" for="copy">Edit caption</label>
+          <textarea id="copy" rows="5" maxlength="900" spellcheck="false"></textarea>
+          <div class="line small">
+            <span id="source">Template • editable</span><span id="count"></span>
+          </div>
+        </section>
+        <section class="panel plan">
+          <div class="line">
+            <h2><span>03</span>Delivery</h2>
+            <div class="badge" id="phase" role="status">Ready</div>
+          </div>
+          <div class="schedule">
+            <span>Next available slot</span><strong id="next"></strong
+            ><small>Vietnam time · UTC+7</small>
+          </div>
+          <div class="line targets"><b>Destinations</b><small id="total"></small></div>
+          <div id="targets"></div>
+          <div class="demo">
+            <label class="switch"
+              ><input type="checkbox" id="fault" checked />Simulate a lost receipt</label
+            >
+            <p id="help">
+              The second destination will time out. Review it before the last delivery.
+            </p>
+          </div>
+          <button class="primary" id="run">Run simulation &nbsp; →</button>
+          <div id="review" hidden>
+            <button id="yes" class="primary">Confirm it arrived</button
+            ><button id="no" class="ghost">Confirm it didn't arrive</button>
+          </div>
+        </section>
+      </div>
+      <section class="panel trail">
+        <div class="line">
+          <h2>Activity log</h2>
+          <button id="download" class="link" disabled>Export JSON ↓</button>
+        </div>
+        <ol id="events" aria-live="polite">
+          <li>Choose a sample and run the simulation. No social account is connected.</li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
